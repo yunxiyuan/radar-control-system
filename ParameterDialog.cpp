@@ -54,6 +54,9 @@ void ParameterDialog::setupUI()
     m_rs485Check->setChecked(true);
     serialForm->addRow(m_rs485Check);
 
+    m_simCheck = new QCheckBox("模拟模式（无需硬件，演示用）", this);
+    serialForm->addRow(m_simCheck);
+
     mainLayout->addWidget(serialGroup);
 
     // ── 雷达设置 ───────────────────────────────
@@ -107,6 +110,7 @@ void ParameterDialog::loadFromConfig()
     m_dataBits->setCurrentText(
         QString::number(m_cfg->get<int>("Serial", "DataBits", 8)));
     m_rs485Check->setChecked(m_cfg->get<int>("Serial", "RS485", 1) != 0);
+    m_simCheck->setChecked(m_cfg->get<int>("Serial", "Simulation", 0) != 0);
     m_maxRange->setValue(m_cfg->get<int>("Radar", "MaxRange", 15000));
 }
 
@@ -118,6 +122,7 @@ void ParameterDialog::saveToConfig()
     m_cfg->set<int>("Serial", "BaudRate", m_baudCombo->currentText().toInt());
     m_cfg->set<int>("Serial", "DataBits", m_dataBits->currentText().toInt());
     m_cfg->set<int>("Serial", "RS485", m_rs485Check->isChecked() ? 1 : 0);
+    m_cfg->set<int>("Serial", "Simulation", m_simCheck->isChecked() ? 1 : 0);
     m_cfg->set<int>("Radar", "MaxRange", m_maxRange->value());
     m_cfg->save();
 }

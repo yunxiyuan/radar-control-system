@@ -2,6 +2,7 @@
 #include "RadarPPIView.h"
 #include "ParameterDialog.h"
 #include "AlarmPanel.h"
+#include "SimulatedSerialAdaptor.h"
 
 #ifdef _WIN32
 #include "Win32SerialAdaptor.h"
@@ -178,10 +179,18 @@ void MainWindow::onStartAcquisition()
     serCfg.dataBits  = 8;
     serCfg.rs485Mode = true;
 
+    std::unique_ptr<ISerialPort> adaptor;
+    if (m_config->get<int>("Serial", "Simulation", 0)) {
+        adaptor = std::make_unique<SimulatedSerialAdaptor>();
+    }
 #ifdef _WIN32
-    auto adaptor = std::make_unique<Win32SerialAdaptor>();
+    else {
+        adaptor = std::make_unique<Win32SerialAdaptor>();
+    }
 #else
-    auto adaptor = std::make_unique<PosixSerialAdaptor>();
+    else {
+        adaptor = std::make_unique<PosixSerialAdaptor>();
+    }
 #endif
 
     m_processor = std::make_unique<radar::CDataProcessor>(std::move(adaptor));
@@ -201,8 +210,10 @@ void MainWindow::onStartAcquisition()
     if (m_processor->start(serCfg)) {
         m_acquiring = true;
         m_logger->newSession();
+        const char* mode = m_config->get<int>("Serial", "Simulation", 0) ? "模拟模式" : "串口模式";
         statusBar()->showMessage(
-            QString("采集运行中 | %1 | %2 bps")
+            QString("%1 | %2 | %3 bps")
+                .arg(mode)
                 .arg(QString::fromStdString(serCfg.portName))
                 .arg(serCfg.baudRate));
     } else {

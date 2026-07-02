@@ -23,6 +23,7 @@ set(SOURCES
     # 通信层
     PosixSerialAdaptor.cpp
     ModbusAdaptor.cpp
+    SimulatedSerialAdaptor.cpp
     # 协议层
     CRadarProtocol.cpp
     # 业务层
@@ -36,6 +37,7 @@ set(HEADERS
     ISerialPort.h
     PosixSerialAdaptor.h
     ModbusAdaptor.h
+    SimulatedSerialAdaptor.h
     FrameTypes.h
     CRadarProtocol.h
     CDataProcessor.h
@@ -97,4 +99,8 @@ if(BUILD_TESTS)
     add_executable(test_business test_business.cpp)
     target_link_libraries(test_business PRIVATE radar_core)
     add_test(NAME BusinessTest COMMAND test_business)
+
+    add_executable(test_simulator test_simulator.cpp)
+    target_link_libraries(test_simulator PRIVATE radar_core)
+    add_test(NAME SimulatorTest COMMAND test_simulator)
 endif()

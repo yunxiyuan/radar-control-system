@@ -45,4 +45,5 @@ private:
     QSpinBox*  m_maxRange    = nullptr;
     QSpinBox*  m_angleStep   = nullptr;
     QCheckBox* m_autoStart   = nullptr;
+    QCheckBox* m_simCheck    = nullptr;  // 模拟模式
 };
