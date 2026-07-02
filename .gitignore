@@ -1,0 +1,46 @@
+# Build directories
+build/
+cmake-build-*/
+out/
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+
+# Compiled output
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.a
+*.dylib
+
+# Qt generated
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+*.pro.user
+
+# CMake generated
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+
+# Test artifacts
+test_config.ini
+test_radar.bin
+
+# Core dumps
+core
+*.core
+
+# Package files
+*.zip
+*.tar.gz
+*.7z
